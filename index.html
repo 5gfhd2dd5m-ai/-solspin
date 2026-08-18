@@ -4,752 +4,638 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>SolSpin — Reward Experience</title>
+<title>SolSpin — Reward Experience Demo</title>
 
 <style>
 *{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
 html{
-  scroll-behavior:smooth;
+    scroll-behavior:smooth;
 }
 
 body{
-  background:#000;
-  color:#f5f7ff;
-  font-family:Arial,Helvetica,sans-serif;
-  overflow-x:hidden;
+    background:#000;
+    color:#f5f7ff;
+    font-family:Arial,Helvetica,sans-serif;
+    overflow-x:hidden;
 }
 
 /* BACKGROUND */
+
 body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:-2;
-  background:
-    radial-gradient(circle at 20% 20%,rgba(50,110,255,.12),transparent 25%),
-    radial-gradient(circle at 80% 55%,rgba(30,90,255,.08),transparent 28%),
-    radial-gradient(circle at 50% 90%,rgba(40,90,255,.10),transparent 30%);
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-2;
+    background:
+        radial-gradient(circle at 20% 20%,rgba(40,100,255,.16),transparent 30%),
+        radial-gradient(circle at 80% 55%,rgba(30,80,255,.12),transparent 30%),
+        radial-gradient(circle at 50% 90%,rgba(40,90,255,.12),transparent 30%);
 }
 
 body::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:-1;
-  background-image:
-    radial-gradient(circle,rgba(70,130,255,.65) 1px,transparent 2px),
-    radial-gradient(circle,rgba(100,160,255,.4) 1px,transparent 2px);
-  background-size:180px 180px,260px 260px;
-  background-position:20px 40px,120px 90px;
-  opacity:.35;
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    opacity:.45;
+    background-image:
+        radial-gradient(circle,#5f9cff 1px,transparent 2px);
+    background-size:170px 170px;
 }
 
 /* TOP */
+
 .top{
-  width:100%;
-  padding:22px 20px 0;
-  text-align:center;
+    width:100%;
+    padding:22px 20px;
+    display:flex;
+    justify-content:center;
 }
 
 .domain{
-  display:inline-block;
-  padding:12px 24px;
-  border-radius:30px;
-  background:rgba(35,35,40,.85);
-  border:1px solid #34343b;
-  color:#eee;
-  font-size:16px;
-  box-shadow:0 0 25px rgba(255,255,255,.04);
+    padding:14px 25px;
+    border-radius:40px;
+    background:rgba(35,35,40,.8);
+    border:1px solid rgba(255,255,255,.12);
+    font-size:17px;
+    color:#e8e9ed;
+    backdrop-filter:blur(15px);
 }
 
 /* HERO */
+
 .hero{
-  min-height:850px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:100px 22px 120px;
+    min-height:900px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 25px 120px;
 }
 
 .eyebrow{
-  color:#aeb6ca;
-  font-size:15px;
-  font-weight:bold;
-  letter-spacing:4px;
-  margin-bottom:40px;
-}
-
-.eyebrow span{
-  display:inline-block;
-  width:45px;
-  height:2px;
-  background:#5599ff;
-  vertical-align:middle;
-  margin-right:16px;
+    color:#8ab8ff;
+    font-size:14px;
+    letter-spacing:5px;
+    font-weight:bold;
+    margin-bottom:38px;
 }
 
 .hero h1{
-  font-size:clamp(55px,15vw,100px);
-  line-height:.88;
-  letter-spacing:-4px;
-  font-weight:800;
-  margin-bottom:30px;
+    font-size:clamp(58px,15vw,130px);
+    line-height:.86;
+    letter-spacing:-5px;
+    font-weight:900;
+    max-width:1000px;
 }
 
 .hero h1 .outline{
-  display:block;
-  color:transparent;
-  -webkit-text-stroke:2px #777d8b;
+    color:transparent;
+    -webkit-text-stroke:2px #687080;
 }
 
 .hero p{
-  max-width:700px;
-  color:#969cab;
-  font-size:18px;
-  line-height:1.7;
-  margin-bottom:42px;
+    max-width:700px;
+    margin:55px auto 40px;
+    color:#9b9eaa;
+    font-size:19px;
+    line-height:1.8;
 }
 
 /* BUTTON */
+
 .main-btn{
-  width:min(600px,90%);
-  min-height:86px;
-  border:2px solid #5c8cff;
-  border-radius:28px;
-  background:linear-gradient(100deg,#e9f5ff 0%,#a7c9ff 30%,#3868ef 100%);
-  color:#081532;
-  font-size:17px;
-  font-weight:800;
-  letter-spacing:2px;
-  cursor:pointer;
-  box-shadow:
-    0 0 35px rgba(55,110,255,.35),
-    inset 0 0 15px rgba(255,255,255,.6);
-  transition:.25s;
-  position:relative;
-  overflow:hidden;
+    width:min(600px,90vw);
+    min-height:82px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(100deg,#e9f7ff,#315cf3);
+    color:#07132e;
+    font-size:17px;
+    font-weight:900;
+    letter-spacing:2px;
+    cursor:pointer;
+    box-shadow:
+        0 0 35px rgba(45,100,255,.35),
+        inset 0 1px 1px rgba(255,255,255,.8);
+    transition:.25s;
 }
 
 .main-btn:hover{
-  transform:translateY(-3px);
-  box-shadow:0 0 50px rgba(55,110,255,.55);
+    transform:translateY(-3px);
 }
 
-.main-btn:active{
-  transform:scale(.98);
+.main-btn span{
+    float:right;
+    margin-right:25px;
+    background:#10245c;
+    color:#fff;
+    width:52px;
+    height:52px;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
 }
 
-.main-btn .arrow{
-  position:absolute;
-  right:10px;
-  top:9px;
-  bottom:9px;
-  width:68px;
-  border-radius:20px;
-  background:#102452;
-  color:#dce9ff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:30px;
-}
-
-/* STEPS */
 .steps{
-  display:flex;
-  justify-content:center;
-  gap:35px;
-  margin-top:55px;
-  flex-wrap:wrap;
-  color:#676d7a;
-  font-size:13px;
-  letter-spacing:2px;
+    margin-top:55px;
+    display:flex;
+    gap:35px;
+    flex-wrap:wrap;
+    justify-content:center;
+    color:#70737e;
+    font-size:13px;
+    letter-spacing:2px;
 }
 
-.steps span{
-  color:#5599ff;
-  font-weight:bold;
-  margin-right:8px;
+.steps b{
+    color:#5796ff;
 }
 
 /* SECTION */
+
 .section{
-  width:min(900px,94%);
-  margin:0 auto 100px;
+    width:min(1100px,94%);
+    margin:0 auto 150px;
 }
 
 .section-title{
-  color:#5b9cff;
-  font-size:18px;
-  font-weight:bold;
-  letter-spacing:4px;
-  margin-bottom:25px;
+    color:#5d9cff;
+    font-size:18px;
+    letter-spacing:4px;
+    font-weight:900;
+    margin-bottom:28px;
 }
 
 /* REWARD CARD */
+
 .reward-card{
-  border:1px solid #1e2b42;
-  border-radius:30px;
-  background:
-    linear-gradient(180deg,rgba(11,17,29,.96),rgba(5,9,16,.98));
-  overflow:hidden;
-  box-shadow:
-    0 0 35px rgba(30,80,180,.08),
-    inset 0 0 40px rgba(40,80,160,.03);
+    border:1px solid #1d2b43;
+    border-radius:34px;
+    overflow:hidden;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15,21,34,.95),
+            rgba(3,7,14,.98)
+        );
+    box-shadow:0 0 50px rgba(20,70,180,.08);
 }
 
-.card-head{
-  height:110px;
-  padding:0 32px;
-  display:flex;
-  align-items:center;
-  gap:18px;
-  border-bottom:1px solid #1e2634;
+.card-header{
+    padding:38px 42px;
+    border-bottom:1px solid #202735;
+    font-size:18px;
+    letter-spacing:4px;
+    font-weight:bold;
+    color:#aaaeb9;
 }
 
-.blue-dot{
-  width:13px;
-  height:13px;
-  border-radius:50%;
-  background:#5c9dff;
-  box-shadow:0 0 18px #408cff;
+.card-header::before{
+    content:"";
+    display:inline-block;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#5c9cff;
+    box-shadow:0 0 18px #478aff;
+    margin-right:25px;
 }
 
-.card-head h2{
-  font-size:19px;
-  letter-spacing:4px;
-  color:#aeb2bd;
-}
-
-/* REWARDS */
-.rewards{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  padding:48px 30px;
+.reward-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    padding:45px 25px;
 }
 
 .reward{
-  min-height:240px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  border-right:1px solid #172033;
-  position:relative;
+    min-height:220px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    border-right:1px solid #182131;
+    position:relative;
 }
 
 .reward:last-child{
-  border-right:none;
+    border-right:none;
 }
 
-.icon{
-  width:48px;
-  height:48px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin-bottom:22px;
-  font-size:25px;
-  background:#101a2b;
-  border:1px solid #263c5b;
+.coin{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:22px;
+    font-weight:900;
+    background:#17233a;
+    border:1px solid #30496e;
+    color:#5ea0ff;
+    box-shadow:0 0 20px rgba(50,120,255,.15);
 }
 
-.sol{
-  color:#62d6ff;
-  text-shadow:0 0 12px #386eff;
-}
-
-.usdt{
-  color:#4de0bd;
-  text-shadow:0 0 12px #18c89c;
+.reward.usdt .coin{
+    background:#163e38;
+    color:#61e6c8;
+    border-color:#2b8e7e;
 }
 
 .amount{
-  font-family:monospace;
-  font-size:42px;
-  font-weight:bold;
-  color:#7c8290;
-  text-shadow:0 0 8px rgba(150,160,180,.2);
+    font-size:40px;
+    font-weight:900;
+    letter-spacing:1px;
 }
 
 .currency{
-  color:#343a48;
-  letter-spacing:4px;
-  font-size:13px;
-  margin-top:8px;
-}
-
-/* SECOND ROW */
-.reward-bottom{
-  border-top:1px solid #172033;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-}
-
-.reward-bottom .reward{
-  min-height:220px;
+    margin-top:10px;
+    color:#484d59;
+    letter-spacing:4px;
+    font-size:13px;
 }
 
 /* ACTIVATE */
+
 .activate{
-  border-top:1px solid #1d2737;
-  padding:30px;
+    padding:30px;
+    border-top:1px solid #202735;
 }
 
 .activate button{
-  width:100%;
-  min-height:90px;
-  border:2px solid #4f82ff;
-  border-radius:28px;
-  background:linear-gradient(100deg,#e5f3ff,#4a78f0);
-  color:#081532;
-  font-size:17px;
-  font-weight:800;
-  letter-spacing:2px;
-  cursor:pointer;
-  position:relative;
-  box-shadow:0 0 30px rgba(40,100,255,.25);
+    width:100%;
+    min-height:90px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(100deg,#dcefff,#2c5df4);
+    color:#07132e;
+    font-size:17px;
+    font-weight:900;
+    letter-spacing:3px;
+    cursor:pointer;
 }
 
-.activate button .small-arrow{
-  position:absolute;
-  right:12px;
-  top:10px;
-  bottom:10px;
-  width:65px;
-  background:#10234c;
-  border-radius:18px;
-  color:white;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:28px;
+.security{
+    text-align:center;
+    margin-top:28px;
+    color:#626875;
+    letter-spacing:3px;
+    font-size:13px;
 }
 
-.verify{
-  text-align:center;
-  color:#656b78;
-  letter-spacing:4px;
-  font-size:13px;
-  font-weight:bold;
-  margin-top:30px;
-}
-
-.verify span{
-  color:#5599ff;
-  margin-right:15px;
+.security::before{
+    content:"◆";
+    color:#5d9cff;
+    margin-right:20px;
 }
 
 /* LIVE FEED */
+
 .feed{
-  width:min(900px,94%);
-  margin:0 auto 120px;
-  border-top:1px solid #182337;
-  border-bottom:1px solid #182337;
-  min-height:110px;
-  display:flex;
-  align-items:center;
-  overflow:hidden;
+    width:min(1100px,94%);
+    margin:0 auto 150px;
+    border-top:1px solid #151b28;
+    border-bottom:1px solid #151b28;
+    padding:28px 0;
+    display:flex;
+    gap:40px;
+    align-items:center;
+    overflow:hidden;
 }
 
 .feed-title{
-  min-width:250px;
-  padding:25px;
-  border-right:1px solid #182337;
-  color:#aab0bd;
-  letter-spacing:3px;
-  font-weight:bold;
+    color:#aeb3bf;
+    letter-spacing:4px;
+    font-weight:bold;
+    white-space:nowrap;
 }
 
-.feed-title span{
-  color:#5599ff;
-  margin-right:12px;
+.feed-title::before{
+    content:"●";
+    color:#5d9cff;
+    margin-right:18px;
 }
 
 .feed-item{
-  white-space:nowrap;
-  padding:15px 25px;
-  color:#777f91;
-  font-family:monospace;
-}
-
-.feed-item strong{
-  color:#dce3f4;
+    border:1px solid #20293a;
+    border-radius:30px;
+    padding:13px 25px;
+    white-space:nowrap;
+    color:#777d8c;
 }
 
 /* MODAL */
+
 .modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:rgba(0,0,0,.78);
-  backdrop-filter:blur(10px);
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.82);
+    backdrop-filter:blur(12px);
+    z-index:100;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
 }
 
 .modal.show{
-  display:flex;
+    display:flex;
 }
 
 .modal-box{
-  width:min(470px,100%);
-  background:#0b101b;
-  border:1px solid #263b5e;
-  border-radius:28px;
-  padding:35px 25px;
-  text-align:center;
-  box-shadow:0 0 60px rgba(40,100,255,.2);
+    width:min(500px,100%);
+    background:#0b1019;
+    border:1px solid #263754;
+    border-radius:30px;
+    padding:40px 30px;
+    text-align:center;
+    box-shadow:0 0 70px rgba(40,100,255,.2);
 }
 
 .modal-box h2{
-  font-size:30px;
-  margin-bottom:15px;
+    font-size:32px;
+    margin-bottom:18px;
 }
 
 .modal-box p{
-  color:#9299a8;
-  line-height:1.6;
-  margin-bottom:25px;
+    color:#9ca2ae;
+    line-height:1.7;
+    margin-bottom:28px;
 }
 
-.close{
-  width:100%;
-  padding:16px;
-  border:1px solid #34496d;
-  border-radius:15px;
-  background:#111c31;
-  color:#dce7ff;
-  font-size:16px;
-  cursor:pointer;
+.demo-label{
+    display:inline-block;
+    color:#66a3ff;
+    border:1px solid #294b7f;
+    padding:8px 14px;
+    border-radius:30px;
+    font-size:12px;
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+.close-btn{
+    width:100%;
+    padding:17px;
+    border:1px solid #30476b;
+    background:#111a29;
+    color:#fff;
+    border-radius:16px;
+    font-weight:bold;
+    cursor:pointer;
 }
 
 /* MOBILE */
-@media(max-width:650px){
 
-  .hero{
-    min-height:780px;
-    padding-top:80px;
-  }
+@media(max-width:700px){
 
-  .hero h1{
-    font-size:58px;
-    letter-spacing:-3px;
-  }
+    .hero{
+        min-height:820px;
+        padding-top:80px;
+    }
 
-  .hero p{
-    font-size:16px;
-  }
+    .hero h1{
+        font-size:62px;
+        letter-spacing:-3px;
+    }
 
-  .steps{
-    gap:18px;
-    font-size:11px;
-  }
+    .hero p{
+        font-size:16px;
+        margin-top:45px;
+    }
 
-  .section-title{
-    font-size:16px;
-  }
+    .steps{
+        gap:18px;
+        font-size:11px;
+    }
 
-  .card-head{
-    height:100px;
-    padding:0 24px;
-  }
+    .reward-grid{
+        grid-template-columns:1fr;
+        padding:20px;
+    }
 
-  .card-head h2{
-    font-size:16px;
-  }
+    .reward{
+        min-height:180px;
+        border-right:none;
+        border-bottom:1px solid #182131;
+    }
 
-  .rewards{
-    grid-template-columns:repeat(3,1fr);
-    padding:25px 10px;
-  }
+    .reward:last-child{
+        border-bottom:none;
+    }
 
-  .reward{
-    min-height:200px;
-  }
+    .amount{
+        font-size:36px;
+    }
 
-  .amount{
-    font-size:28px;
-  }
+    .card-header{
+        padding:30px 25px;
+        font-size:15px;
+    }
 
-  .currency{
-    font-size:10px;
-  }
+    .activate{
+        padding:20px;
+    }
 
-  .icon{
-    width:42px;
-    height:42px;
-    font-size:20px;
-  }
+    .feed{
+        gap:15px;
+        padding:22px 10px;
+    }
 
-  .reward-bottom .reward{
-    min-height:190px;
-  }
-
-  .activate{
-    padding:20px;
-  }
-
-  .activate button{
-    min-height:78px;
-    font-size:14px;
-  }
-
-  .activate button .small-arrow{
-    width:54px;
-  }
-
-  .verify{
-    font-size:10px;
-    letter-spacing:2px;
-  }
-
-  .feed{
-    min-height:90px;
-  }
-
-  .feed-title{
-    min-width:190px;
-    font-size:12px;
-    padding:18px;
-  }
-
-  .feed-item{
-    font-size:11px;
-  }
+    .feed-title{
+        font-size:12px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- TOP -->
+
 <div class="top">
-  <div class="domain">solspinw.fun</div>
+    <div class="domain">solspin.fun</div>
 </div>
 
 <!-- HERO -->
+
 <section class="hero">
 
-  <div class="eyebrow">
-    <span></span>
-    LIMITED REWARD EXPERIENCE
-  </div>
-
-  <h1>
-    ONE SPIN.
-    <span class="outline">TWO REWARDS.</span>
-  </h1>
-
-  <p>
-    One seamless spin. Two simulated rewards, revealed together
-    in a single interactive experience.
-  </p>
-
-  <button class="main-btn" onclick="openModal()">
-    START FREE SPIN
-    <span class="arrow">↓</span>
-  </button>
-
-  <div class="steps">
-    <div><span>01</span> FREE ACTIVATION</div>
-    <div><span>02</span> DUAL REWARD</div>
-    <div><span>03</span> INSTANT DEMO</div>
-  </div>
-
-</section>
-
-
-<!-- REWARD EXPERIENCE -->
-<section class="section">
-
-  <div class="section-title">
-    REWARD EXPERIENCE
-  </div>
-
-  <div class="reward-card">
-
-    <div class="card-head">
-      <div class="blue-dot"></div>
-      <h2>REWARD ENGINE</h2>
+    <div class="eyebrow">
+        LIMITED REWARD EXPERIENCE
     </div>
 
-    <div class="rewards">
+    <h1>
+        ONE SPIN.
+        <br>
+        <span class="outline">TWO</span>
+        <br>
+        <span class="outline">REWARDS.</span>
+    </h1>
 
-      <div class="reward">
-        <div class="icon sol">◆</div>
-        <div class="amount" id="sol1">1.08</div>
-        <div class="currency">SOL</div>
-      </div>
-
-      <div class="reward">
-        <div class="icon sol">◆</div>
-        <div class="amount" id="sol2">1.92</div>
-        <div class="currency">SOL</div>
-      </div>
-
-      <div class="reward">
-        <div class="icon sol">◆</div>
-        <div class="amount" id="sol3">5.12</div>
-        <div class="currency">SOL</div>
-      </div>
-
-    </div>
-
-    <div class="reward-bottom">
-
-      <div class="reward">
-        <div class="icon usdt">₮</div>
-        <div class="amount" id="usd1">680</div>
-        <div class="currency">USDT</div>
-      </div>
-
-      <div class="reward">
-        <div class="icon usdt">₮</div>
-        <div class="amount" id="usd2">1180</div>
-        <div class="currency">USDT</div>
-      </div>
-
-      <div class="reward">
-        <div class="icon usdt">₮</div>
-        <div class="amount" id="usd3">240</div>
-        <div class="currency">USDT</div>
-      </div>
-
-    </div>
-
-    <div class="activate">
-
-      <button onclick="openModal()">
-        ACTIVATE FREE SPIN
-        <span class="small-arrow">↗</span>
-      </button>
-
-      <div class="verify">
-        <span>◆</span>
-        SIMULATED DEMO EXPERIENCE
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- LIVE FEED -->
-<div class="feed">
-
-  <div class="feed-title">
-    <span>●</span>
-    LIVE FEED
-  </div>
-
-  <div class="feed-item">
-    SOL + 840 USDT
-  </div>
-
-  <div class="feed-item">
-    ● 0x3D9...B16
-    <strong> 1.31 SOL</strong>
-  </div>
-
-</div>
-
-
-<!-- MODAL -->
-<div class="modal" id="modal">
-
-  <div class="modal-box">
-
-    <h2 id="modalTitle">FREE SPIN</h2>
-
-    <p id="modalText">
-      This is an interactive demonstration.
-      No wallet connection or payment is required.
+    <p>
+        One seamless spin. Two reward values revealed together
+        in a single demonstration experience.
     </p>
 
-    <button class="close" onclick="closeModal()">
-      SPIN AGAIN
+    <!-- REQUIRED BUTTON -->
+    <button class="main-btn" onclick="openModal()">
+        START FREE SPIN
+        <span>↓</span>
     </button>
 
-  </div>
+    <div class="steps">
+        <span><b>01</b> FREE DEMO</span>
+        <span><b>02</b> DUAL REWARDS</span>
+        <span><b>03</b> INSTANT RESULT</span>
+    </div>
+
+</section>
+
+<!-- REWARD -->
+
+<section class="section">
+
+    <div class="section-title">
+        REWARD EXPERIENCE
+    </div>
+
+    <div class="reward-card">
+
+        <div class="card-header">
+            REWARD ENGINE
+        </div>
+
+        <div class="reward-grid">
+
+            <div class="reward">
+                <div class="coin">S</div>
+                <div class="amount">1.08</div>
+                <div class="currency">SOL</div>
+            </div>
+
+            <div class="reward">
+                <div class="coin">S</div>
+                <div class="amount">1.92</div>
+                <div class="currency">SOL</div>
+            </div>
+
+            <div class="reward">
+                <div class="coin">S</div>
+                <div class="amount">5.12</div>
+                <div class="currency">SOL</div>
+            </div>
+
+            <div class="reward usdt">
+                <div class="coin">₮</div>
+                <div class="amount">680</div>
+                <div class="currency">USDT</div>
+            </div>
+
+            <div class="reward usdt">
+                <div class="coin">₮</div>
+                <div class="amount">1180</div>
+                <div class="currency">USDT</div>
+            </div>
+
+            <div class="reward usdt">
+                <div class="coin">₮</div>
+                <div class="amount">240</div>
+                <div class="currency">USDT</div>
+            </div>
+
+        </div>
+
+        <div class="activate">
+
+            <button onclick="openModal()">
+                ACTIVATE FREE SPIN
+            </button>
+
+            <div class="security">
+                DEMONSTRATION EXPERIENCE
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LIVE FEED -->
+
+<div class="feed">
+
+    <div class="feed-title">
+        LIVE FEED
+    </div>
+
+    <div class="feed-item">
+        DEMO SOL + USDT
+    </div>
+
+    <div class="feed-item">
+        DEMO RESULT
+    </div>
+
+    <div class="feed-item">
+        SAMPLE WALLET
+    </div>
 
 </div>
 
+<!-- MODAL -->
+
+<div class="modal" id="demoModal">
+
+    <div class="modal-box">
+
+        <div class="demo-label">
+            DEMO EXPERIENCE
+        </div>
+
+        <h2>Spin Ready</h2>
+
+        <p>
+            This is a visual demonstration.
+            No real cryptocurrency is awarded and
+            no wallet connection is required.
+        </p>
+
+        <button class="close-btn" onclick="closeModal()">
+            CONTINUE DEMO
+        </button>
+
+    </div>
+
+</div>
 
 <script>
 
 function openModal(){
-
-  const modal = document.getElementById("modal");
-  const title = document.getElementById("modalTitle");
-  const text = document.getElementById("modalText");
-
-  title.textContent = "🎉 DEMO REWARD";
-
-  text.innerHTML =
-    "Your simulated spin is complete.<br><br>" +
-    "<strong style='font-size:28px;color:#70a5ff'>1.92 SOL + 1180 USDT</strong><br><br>" +
-    "This is a visual demo only. No wallet connection or payment is required.";
-
-  modal.classList.add("show");
-
-  animateNumbers();
+    document.getElementById("demoModal").classList.add("show");
 }
 
 function closeModal(){
-
-  document.getElementById("modal").classList.remove("show");
-
+    document.getElementById("demoModal").classList.remove("show");
 }
 
-function animateNumbers(){
+document.getElementById("demoModal").addEventListener("click",function(e){
 
-  const numbers = [
-    ["sol1",1.08],
-    ["sol2",1.92],
-    ["sol3",5.12],
-    ["usd1",680],
-    ["usd2",1180],
-    ["usd3",240]
-  ];
-
-  numbers.forEach(item => {
-
-    const el = document.getElementById(item[0]);
-
-    el.animate(
-      [
-        {opacity:.25,transform:"scale(.9)"},
-        {opacity:1,transform:"scale(1)"}
-      ],
-      {
-        duration:700,
-        easing:"ease-out"
-      }
-    );
-
-  });
-
-}
-
-document.getElementById("modal").addEventListener("click",function(e){
-
-  if(e.target === this){
-    closeModal();
-  }
+    if(e.target === this){
+        closeModal();
+    }
 
 });
 
