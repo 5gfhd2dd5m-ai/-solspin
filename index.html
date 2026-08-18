@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SolSpin — Reward Experience</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#020407;
+    color:#f5f7ff;
+    font-family:Arial,Helvetica,sans-serif;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+        radial-gradient(circle at 50% 20%,rgba(35,92,255,.12),transparent 30%),
+        radial-gradient(circle at 20% 70%,rgba(25,75,180,.08),transparent 25%);
+    z-index:-3;
+}
+
+.stars{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-2;
+}
+
+.star{
+    position:absolute;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:#5797ff;
+    box-shadow:0 0 12px #5797ff;
+    opacity:.65;
+}
+
+/* TOP */
+
+.top{
+    height:100px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.domain{
+    padding:14px 25px;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.06);
+    border-radius:30px;
+    font-size:16px;
+    color:#e7e9f0;
+}
+
+/* HERO */
+
+.hero{
+    min-height:720px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:60px 20px 120px;
+}
+
+.eyebrow{
+    color:#78aaff;
+    font-size:14px;
+    font-weight:800;
+    letter-spacing:5px;
+    margin-bottom:35px;
+}
+
+.eyebrow:before{
+    content:"";
+    display:inline-block;
+    width:55px;
+    height:2px;
+    background:#5797ff;
+    vertical-align:middle;
+    margin-right:18px;
+}
+
+.hero h1{
+    font-size:clamp(55px,14vw,125px);
+    line-height:.88;
+    letter-spacing:-6px;
+    font-weight:900;
+    max-width:900px;
+}
+
+.hero h1 span{
+    display:block;
+    color:transparent;
+    -webkit-text-stroke:2px #6c7280;
+}
+
+.hero-text{
+    margin-top:50px;
+    max-width:760px;
+    color:#969ba8;
+    font-size:18px;
+    line-height:1.7;
+}
+
+.main-btn{
+    margin-top:45px;
+    width:min(600px,90vw);
+    height:82px;
+    border:none;
+    border-radius:22px;
+    background:linear-gradient(100deg,#e8f5ff,#315fff);
+    color:#071431;
+    font-size:18px;
+    font-weight:900;
+    letter-spacing:2px;
+    cursor:pointer;
+    box-shadow:
+        0 0 35px rgba(54,100,255,.25),
+        inset 0 1px rgba(255,255,255,.8);
+    transition:.2s;
+}
+
+.main-btn:hover{
+    transform:translateY(-3px);
+}
+
+.main-btn:active{
+    transform:scale(.98);
+}
+
+.steps{
+    display:flex;
+    gap:35px;
+    margin-top:60px;
+    color:#737987;
+    font-size:13px;
+    letter-spacing:2px;
+    font-weight:700;
+}
+
+.steps b{
+    color:#5996ff;
+}
+
+/* REWARD */
+
+.section{
+    width:min(1000px,94vw);
+    margin:auto;
+    padding:80px 0;
+}
+
+.section-title{
+    color:#6da5ff;
+    font-size:15px;
+    letter-spacing:4px;
+    font-weight:900;
+    margin-bottom:25px;
+}
+
+.reward-card{
+    border:1px solid #1c2b45;
+    border-radius:28px;
+    background:
+        linear-gradient(145deg,rgba(17,24,38,.9),rgba(3,7,13,.95));
+    overflow:hidden;
+    box-shadow:
+        0 0 40px rgba(24,76,160,.08);
+}
+
+.card-header{
+    height:105px;
+    display:flex;
+    align-items:center;
+    padding:0 35px;
+    border-bottom:1px solid #1c2638;
+    color:#b4b9c5;
+    font-size:17px;
+    letter-spacing:4px;
+    font-weight:800;
+}
+
+.card-header:before{
+    content:"";
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#5797ff;
+    box-shadow:0 0 15px #5797ff;
+    margin-right:22px;
+}
+
+/* REWARD GRID */
+
+.rewards{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+}
+
+.reward{
+    min-height:230px;
+    padding:35px 20px;
+    text-align:center;
+    border-right:1px solid #111b2b;
+    border-bottom:1px solid #111b2b;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.reward:nth-child(3n){
+    border-right:none;
+}
+
+.reward-icon{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:1px solid #273753;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:20px;
+    font-size:20px;
+    background:#07101e;
+}
+
+.reward-value{
+    font-family:monospace;
+    font-size:39px;
+    font-weight:800;
+    color:#747b88;
+}
+
+.reward-name{
+    margin-top:10px;
+    color:#343b49;
+    letter-spacing:4px;
+    font-size:12px;
+}
+
+/* ACTIVATE */
+
+.activate{
+    padding:28px;
+    border-top:1px solid #1b2536;
+}
+
+.activate-btn{
+    width:100%;
+    height:76px;
+    border:1px solid #73a5ff;
+    border-radius:20px;
+    background:linear-gradient(100deg,#eaf7ff,#275cff);
+    color:#071531;
+    font-size:17px;
+    font-weight:900;
+    letter-spacing:3px;
+    cursor:pointer;
+    box-shadow:0 0 30px rgba(50,100,255,.25);
+}
+
+.verification{
+    text-align:center;
+    color:#646b78;
+    margin-top:28px;
+    letter-spacing:4px;
+    font-size:12px;
+}
+
+.verification span{
+    color:#5797ff;
+}
+
+/* LIVE FEED */
+
+.live{
+    width:min(1000px,94vw);
+    margin:40px auto 100px;
+    height:100px;
+    border-top:1px solid #111a29;
+    border-bottom:1px solid #111a29;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+}
+
+.live-title{
+    min-width:220px;
+    height:100%;
+    display:flex;
+    align-items:center;
+    padding-left:30px;
+    border-right:1px solid #192234;
+    font-size:14px;
+    letter-spacing:3px;
+    font-weight:800;
+}
+
+.live-title:before{
+    content:"";
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#5797ff;
+    box-shadow:0 0 12px #5797ff;
+    margin-right:18px;
+}
+
+.live-items{
+    display:flex;
+    gap:15px;
+    padding-left:20px;
+    white-space:nowrap;
+}
+
+.live-item{
+    border:1px solid #172238;
+    border-radius:30px;
+    padding:15px 22px;
+    color:#72798a;
+    font-family:monospace;
+    font-size:13px;
+}
+
+.live-item strong{
+    color:#dce5f7;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+    backdrop-filter:blur(10px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:100;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:min(400px,100%);
+    padding:40px 25px;
+    border-radius:25px;
+    text-align:center;
+    background:#0a101b;
+    border:1px solid #243a61;
+    box-shadow:0 0 60px rgba(37,91,220,.2);
+}
+
+.modal-box .icon{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.modal-box h2{
+    font-size:28px;
+}
+
+.modal-box p{
+    margin-top:15px;
+    color:#9299a8;
+    line-height:1.6;
+}
+
+.close{
+    margin-top:25px;
+    width:100%;
+    height:55px;
+    border:none;
+    border-radius:15px;
+    background:#315fff;
+    color:white;
+    font-size:16px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:650px){
+
+    .top{
+        height:90px;
+    }
+
+    .hero{
+        min-height:700px;
+        padding-top:50px;
+    }
+
+    .eyebrow{
+        font-size:12px;
+        letter-spacing:3px;
+    }
+
+    .eyebrow:before{
+        width:35px;
+        margin-right:10px;
+    }
+
+    .hero h1{
+        font-size:58px;
+        letter-spacing:-4px;
+    }
+
+    .hero h1 span{
+        -webkit-text-stroke:1.5px #6c7280;
+    }
+
+    .hero-text{
+        font-size:16px;
+        margin-top:35px;
+    }
+
+    .main-btn{
+        height:72px;
+        font-size:15px;
+    }
+
+    .steps{
+        gap:15px;
+        font-size:10px;
+    }
+
+    .section{
+        padding:55px 0;
+    }
+
+    .card-header{
+        height:85px;
+        padding:0 22px;
+        font-size:14px;
+    }
+
+    .rewards{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .reward{
+        min-height:190px;
+    }
+
+    .reward:nth-child(3n){
+        border-right:1px solid #111b2b;
+    }
+
+    .reward:nth-child(2n){
+        border-right:none;
+    }
+
+    .reward-value{
+        font-size:28px;
+    }
+
+    .activate{
+        padding:18px;
+    }
+
+    .activate-btn{
+        height:70px;
+        font-size:13px;
+    }
+
+    .live{
+        height:90px;
+    }
+
+    .live-title{
+        min-width:130px;
+        font-size:11px;
+        padding-left:15px;
+    }
+
+    .live-items{
+        gap:10px;
+    }
+
+    .live-item{
+        padding:12px 15px;
+        font-size:11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars">
+    <i class="star" style="left:8%;top:12%"></i>
+    <i class="star" style="left:22%;top:24%"></i>
+    <i class="star" style="left:77%;top:16%"></i>
+    <i class="star" style="left:91%;top:31%"></i>
+    <i class="star" style="left:15%;top:49%"></i>
+    <i class="star" style="left:68%;top:52%"></i>
+    <i class="star" style="left:84%;top:67%"></i>
+    <i class="star" style="left:32%;top:74%"></i>
+    <i class="star" style="left:6%;top:86%"></i>
+    <i class="star" style="left:72%;top:90%"></i>
+</div>
+
+<header class="top">
+    <div class="domain">solspinw.fun</div>
+</header>
+
+<section class="hero">
+
+    <div class="eyebrow">
+        DEMO REWARD EXPERIENCE
+    </div>
+
+    <h1>
+        ONE SPIN.
+        <span>TWO REWARDS.</span>
+    </h1>
+
+    <p class="hero-text">
+        One seamless spin. Two virtual rewards,
+        revealed together in a single experience.
+    </p>
+
+    <button class="main-btn" onclick="openModal()">
+        START FREE SPIN
+        &nbsp;&nbsp; ↓
+    </button>
+
+    <div class="steps">
+        <span><b>01</b> FREE ACTIVATION</span>
+        <span><b>02</b> DUAL REWARD</span>
+        <span><b>03</b> INSTANT RESULT</span>
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-title">
+        REWARD EXPERIENCE
+    </div>
+
+    <div class="reward-card">
+
+        <div class="card-header">
+            REWARD ENGINE
+        </div>
+
+        <div class="rewards">
+
+            <div class="reward">
+                <div class="reward-icon">✦</div>
+                <div class="reward-value">1.08</div>
+                <div class="reward-name">REWARD</div>
+            </div>
+
+            <div class="reward">
+                <div class="reward-icon">✦</div>
+                <div class="reward-value">1.92</div>
+                <div class="reward-name">REWARD</div>
+            </div>
+
+            <div class="reward">
+                <div class="reward-icon">✦</div>
+                <div class="reward-value">5.12</div>
+                <div class="reward-name">REWARD</div>
+            </div>
+
+            <div class="reward">
+                <div class="reward-icon">●</div>
+                <div class="reward-value">680</div>
+                <div class="reward-name">POINTS</div>
+            </div>
+
+            <div class="reward">
+                <div class="reward-icon">●</div>
+                <div class="reward-value">1180</div>
+                <div class="reward-name">POINTS</div>
+            </div>
+
+            <div class="reward">
+                <div class="reward-icon">●</div>
+                <div class="reward-value">240</div>
+                <div class="reward-name">POINTS</div>
+            </div>
+
+        </div>
+
+        <div class="activate">
+
+            <button class="activate-btn" onclick="openModal()">
+                ACTIVATE FREE SPIN
+                &nbsp;&nbsp; ↗
+            </button>
+
+            <div class="verification">
+                <span>◆</span>
+                &nbsp; DEMO REWARD VERIFICATION
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="live">
+
+    <div class="live-title">
+        LIVE FEED
+    </div>
+
+    <div class="live-items">
+
+        <div class="live-item">
+            REWARD + <strong>840 POINTS</strong>
+        </div>
+
+        <div class="live-item">
+            USER <strong>0x3D9...B16</strong>
+            &nbsp; <strong>1.31</strong>
+        </div>
+
+        <div class="live-item">
+            REWARD + <strong>420 POINTS</strong>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <div class="icon">✦</div>
+
+        <h2>Spin Activated</h2>
+
+        <p>
+            This is a demonstration reward experience.
+            No wallet connection or cryptocurrency transaction
+            is required.
+        </p>
+
+        <button class="close" onclick="closeModal()">
+            CONTINUE
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function openModal(){
+    document.getElementById("modal").classList.add("show");
+}
+
+function closeModal(){
+    document.getElementById("modal").classList.remove("show");
+}
+
+document.getElementById("modal").addEventListener("click",function(e){
+
+    if(e.target === this){
+        closeModal();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
