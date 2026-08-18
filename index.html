@@ -8,693 +8,748 @@
 
 <style>
 *{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 html{
-    scroll-behavior:smooth;
+  scroll-behavior:smooth;
 }
 
 body{
-    background:#020407;
-    color:#f5f7ff;
-    font-family:Arial,Helvetica,sans-serif;
-    overflow-x:hidden;
+  background:#000;
+  color:#f5f7ff;
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
 }
 
 /* BACKGROUND */
-
-body:before{
-    content:"";
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    background:
-        radial-gradient(circle at 50% 20%,rgba(35,92,255,.12),transparent 30%),
-        radial-gradient(circle at 20% 70%,rgba(25,75,180,.08),transparent 25%);
-    z-index:-3;
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-2;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(50,110,255,.12),transparent 25%),
+    radial-gradient(circle at 80% 55%,rgba(30,90,255,.08),transparent 28%),
+    radial-gradient(circle at 50% 90%,rgba(40,90,255,.10),transparent 30%);
 }
 
-.stars{
-    position:fixed;
-    inset:0;
-    overflow:hidden;
-    pointer-events:none;
-    z-index:-2;
-}
-
-.star{
-    position:absolute;
-    width:4px;
-    height:4px;
-    border-radius:50%;
-    background:#5797ff;
-    box-shadow:0 0 12px #5797ff;
-    opacity:.65;
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:
+    radial-gradient(circle,rgba(70,130,255,.65) 1px,transparent 2px),
+    radial-gradient(circle,rgba(100,160,255,.4) 1px,transparent 2px);
+  background-size:180px 180px,260px 260px;
+  background-position:20px 40px,120px 90px;
+  opacity:.35;
 }
 
 /* TOP */
-
 .top{
-    height:100px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+  width:100%;
+  padding:22px 20px 0;
+  text-align:center;
 }
 
 .domain{
-    padding:14px 25px;
-    border:1px solid rgba(255,255,255,.15);
-    background:rgba(255,255,255,.06);
-    border-radius:30px;
-    font-size:16px;
-    color:#e7e9f0;
+  display:inline-block;
+  padding:12px 24px;
+  border-radius:30px;
+  background:rgba(35,35,40,.85);
+  border:1px solid #34343b;
+  color:#eee;
+  font-size:16px;
+  box-shadow:0 0 25px rgba(255,255,255,.04);
 }
 
 /* HERO */
-
 .hero{
-    min-height:720px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    padding:60px 20px 120px;
+  min-height:850px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:100px 22px 120px;
 }
 
 .eyebrow{
-    color:#78aaff;
-    font-size:14px;
-    font-weight:800;
-    letter-spacing:5px;
-    margin-bottom:35px;
+  color:#aeb6ca;
+  font-size:15px;
+  font-weight:bold;
+  letter-spacing:4px;
+  margin-bottom:40px;
 }
 
-.eyebrow:before{
-    content:"";
-    display:inline-block;
-    width:55px;
-    height:2px;
-    background:#5797ff;
-    vertical-align:middle;
-    margin-right:18px;
+.eyebrow span{
+  display:inline-block;
+  width:45px;
+  height:2px;
+  background:#5599ff;
+  vertical-align:middle;
+  margin-right:16px;
 }
 
 .hero h1{
-    font-size:clamp(55px,14vw,125px);
-    line-height:.88;
-    letter-spacing:-6px;
-    font-weight:900;
-    max-width:900px;
+  font-size:clamp(55px,15vw,100px);
+  line-height:.88;
+  letter-spacing:-4px;
+  font-weight:800;
+  margin-bottom:30px;
 }
 
-.hero h1 span{
-    display:block;
-    color:transparent;
-    -webkit-text-stroke:2px #6c7280;
+.hero h1 .outline{
+  display:block;
+  color:transparent;
+  -webkit-text-stroke:2px #777d8b;
 }
 
-.hero-text{
-    margin-top:50px;
-    max-width:760px;
-    color:#969ba8;
-    font-size:18px;
-    line-height:1.7;
+.hero p{
+  max-width:700px;
+  color:#969cab;
+  font-size:18px;
+  line-height:1.7;
+  margin-bottom:42px;
 }
 
+/* BUTTON */
 .main-btn{
-    margin-top:45px;
-    width:min(600px,90vw);
-    height:82px;
-    border:none;
-    border-radius:22px;
-    background:linear-gradient(100deg,#e8f5ff,#315fff);
-    color:#071431;
-    font-size:18px;
-    font-weight:900;
-    letter-spacing:2px;
-    cursor:pointer;
-    box-shadow:
-        0 0 35px rgba(54,100,255,.25),
-        inset 0 1px rgba(255,255,255,.8);
-    transition:.2s;
+  width:min(600px,90%);
+  min-height:86px;
+  border:2px solid #5c8cff;
+  border-radius:28px;
+  background:linear-gradient(100deg,#e9f5ff 0%,#a7c9ff 30%,#3868ef 100%);
+  color:#081532;
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:2px;
+  cursor:pointer;
+  box-shadow:
+    0 0 35px rgba(55,110,255,.35),
+    inset 0 0 15px rgba(255,255,255,.6);
+  transition:.25s;
+  position:relative;
+  overflow:hidden;
 }
 
 .main-btn:hover{
-    transform:translateY(-3px);
+  transform:translateY(-3px);
+  box-shadow:0 0 50px rgba(55,110,255,.55);
 }
 
 .main-btn:active{
-    transform:scale(.98);
+  transform:scale(.98);
 }
 
+.main-btn .arrow{
+  position:absolute;
+  right:10px;
+  top:9px;
+  bottom:9px;
+  width:68px;
+  border-radius:20px;
+  background:#102452;
+  color:#dce9ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+}
+
+/* STEPS */
 .steps{
-    display:flex;
-    gap:35px;
-    margin-top:60px;
-    color:#737987;
-    font-size:13px;
-    letter-spacing:2px;
-    font-weight:700;
+  display:flex;
+  justify-content:center;
+  gap:35px;
+  margin-top:55px;
+  flex-wrap:wrap;
+  color:#676d7a;
+  font-size:13px;
+  letter-spacing:2px;
 }
 
-.steps b{
-    color:#5996ff;
+.steps span{
+  color:#5599ff;
+  font-weight:bold;
+  margin-right:8px;
 }
 
-/* REWARD */
-
+/* SECTION */
 .section{
-    width:min(1000px,94vw);
-    margin:auto;
-    padding:80px 0;
+  width:min(900px,94%);
+  margin:0 auto 100px;
 }
 
 .section-title{
-    color:#6da5ff;
-    font-size:15px;
-    letter-spacing:4px;
-    font-weight:900;
-    margin-bottom:25px;
+  color:#5b9cff;
+  font-size:18px;
+  font-weight:bold;
+  letter-spacing:4px;
+  margin-bottom:25px;
 }
 
+/* REWARD CARD */
 .reward-card{
-    border:1px solid #1c2b45;
-    border-radius:28px;
-    background:
-        linear-gradient(145deg,rgba(17,24,38,.9),rgba(3,7,13,.95));
-    overflow:hidden;
-    box-shadow:
-        0 0 40px rgba(24,76,160,.08);
+  border:1px solid #1e2b42;
+  border-radius:30px;
+  background:
+    linear-gradient(180deg,rgba(11,17,29,.96),rgba(5,9,16,.98));
+  overflow:hidden;
+  box-shadow:
+    0 0 35px rgba(30,80,180,.08),
+    inset 0 0 40px rgba(40,80,160,.03);
 }
 
-.card-header{
-    height:105px;
-    display:flex;
-    align-items:center;
-    padding:0 35px;
-    border-bottom:1px solid #1c2638;
-    color:#b4b9c5;
-    font-size:17px;
-    letter-spacing:4px;
-    font-weight:800;
+.card-head{
+  height:110px;
+  padding:0 32px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  border-bottom:1px solid #1e2634;
 }
 
-.card-header:before{
-    content:"";
-    width:12px;
-    height:12px;
-    border-radius:50%;
-    background:#5797ff;
-    box-shadow:0 0 15px #5797ff;
-    margin-right:22px;
+.blue-dot{
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:#5c9dff;
+  box-shadow:0 0 18px #408cff;
 }
 
-/* REWARD GRID */
+.card-head h2{
+  font-size:19px;
+  letter-spacing:4px;
+  color:#aeb2bd;
+}
 
+/* REWARDS */
 .rewards{
-    display:grid;
-    grid-template-columns:1fr 1fr 1fr;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  padding:48px 30px;
 }
 
 .reward{
-    min-height:230px;
-    padding:35px 20px;
-    text-align:center;
-    border-right:1px solid #111b2b;
-    border-bottom:1px solid #111b2b;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
+  min-height:240px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border-right:1px solid #172033;
+  position:relative;
 }
 
-.reward:nth-child(3n){
-    border-right:none;
+.reward:last-child{
+  border-right:none;
 }
 
-.reward-icon{
-    width:48px;
-    height:48px;
-    border-radius:50%;
-    border:1px solid #273753;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin-bottom:20px;
-    font-size:20px;
-    background:#07101e;
+.icon{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:22px;
+  font-size:25px;
+  background:#101a2b;
+  border:1px solid #263c5b;
 }
 
-.reward-value{
-    font-family:monospace;
-    font-size:39px;
-    font-weight:800;
-    color:#747b88;
+.sol{
+  color:#62d6ff;
+  text-shadow:0 0 12px #386eff;
 }
 
-.reward-name{
-    margin-top:10px;
-    color:#343b49;
-    letter-spacing:4px;
-    font-size:12px;
+.usdt{
+  color:#4de0bd;
+  text-shadow:0 0 12px #18c89c;
+}
+
+.amount{
+  font-family:monospace;
+  font-size:42px;
+  font-weight:bold;
+  color:#7c8290;
+  text-shadow:0 0 8px rgba(150,160,180,.2);
+}
+
+.currency{
+  color:#343a48;
+  letter-spacing:4px;
+  font-size:13px;
+  margin-top:8px;
+}
+
+/* SECOND ROW */
+.reward-bottom{
+  border-top:1px solid #172033;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+}
+
+.reward-bottom .reward{
+  min-height:220px;
 }
 
 /* ACTIVATE */
-
 .activate{
-    padding:28px;
-    border-top:1px solid #1b2536;
+  border-top:1px solid #1d2737;
+  padding:30px;
 }
 
-.activate-btn{
-    width:100%;
-    height:76px;
-    border:1px solid #73a5ff;
-    border-radius:20px;
-    background:linear-gradient(100deg,#eaf7ff,#275cff);
-    color:#071531;
-    font-size:17px;
-    font-weight:900;
-    letter-spacing:3px;
-    cursor:pointer;
-    box-shadow:0 0 30px rgba(50,100,255,.25);
+.activate button{
+  width:100%;
+  min-height:90px;
+  border:2px solid #4f82ff;
+  border-radius:28px;
+  background:linear-gradient(100deg,#e5f3ff,#4a78f0);
+  color:#081532;
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:2px;
+  cursor:pointer;
+  position:relative;
+  box-shadow:0 0 30px rgba(40,100,255,.25);
 }
 
-.verification{
-    text-align:center;
-    color:#646b78;
-    margin-top:28px;
-    letter-spacing:4px;
-    font-size:12px;
+.activate button .small-arrow{
+  position:absolute;
+  right:12px;
+  top:10px;
+  bottom:10px;
+  width:65px;
+  background:#10234c;
+  border-radius:18px;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:28px;
 }
 
-.verification span{
-    color:#5797ff;
+.verify{
+  text-align:center;
+  color:#656b78;
+  letter-spacing:4px;
+  font-size:13px;
+  font-weight:bold;
+  margin-top:30px;
+}
+
+.verify span{
+  color:#5599ff;
+  margin-right:15px;
 }
 
 /* LIVE FEED */
-
-.live{
-    width:min(1000px,94vw);
-    margin:40px auto 100px;
-    height:100px;
-    border-top:1px solid #111a29;
-    border-bottom:1px solid #111a29;
-    display:flex;
-    align-items:center;
-    overflow:hidden;
+.feed{
+  width:min(900px,94%);
+  margin:0 auto 120px;
+  border-top:1px solid #182337;
+  border-bottom:1px solid #182337;
+  min-height:110px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
 }
 
-.live-title{
-    min-width:220px;
-    height:100%;
-    display:flex;
-    align-items:center;
-    padding-left:30px;
-    border-right:1px solid #192234;
-    font-size:14px;
-    letter-spacing:3px;
-    font-weight:800;
+.feed-title{
+  min-width:250px;
+  padding:25px;
+  border-right:1px solid #182337;
+  color:#aab0bd;
+  letter-spacing:3px;
+  font-weight:bold;
 }
 
-.live-title:before{
-    content:"";
-    width:10px;
-    height:10px;
-    border-radius:50%;
-    background:#5797ff;
-    box-shadow:0 0 12px #5797ff;
-    margin-right:18px;
+.feed-title span{
+  color:#5599ff;
+  margin-right:12px;
 }
 
-.live-items{
-    display:flex;
-    gap:15px;
-    padding-left:20px;
-    white-space:nowrap;
+.feed-item{
+  white-space:nowrap;
+  padding:15px 25px;
+  color:#777f91;
+  font-family:monospace;
 }
 
-.live-item{
-    border:1px solid #172238;
-    border-radius:30px;
-    padding:15px 22px;
-    color:#72798a;
-    font-family:monospace;
-    font-size:13px;
-}
-
-.live-item strong{
-    color:#dce5f7;
+.feed-item strong{
+  color:#dce3f4;
 }
 
 /* MODAL */
-
 .modal{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.8);
-    backdrop-filter:blur(10px);
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    z-index:100;
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(0,0,0,.78);
+  backdrop-filter:blur(10px);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
 }
 
 .modal.show{
-    display:flex;
+  display:flex;
 }
 
 .modal-box{
-    width:min(400px,100%);
-    padding:40px 25px;
-    border-radius:25px;
-    text-align:center;
-    background:#0a101b;
-    border:1px solid #243a61;
-    box-shadow:0 0 60px rgba(37,91,220,.2);
-}
-
-.modal-box .icon{
-    font-size:50px;
-    margin-bottom:20px;
+  width:min(470px,100%);
+  background:#0b101b;
+  border:1px solid #263b5e;
+  border-radius:28px;
+  padding:35px 25px;
+  text-align:center;
+  box-shadow:0 0 60px rgba(40,100,255,.2);
 }
 
 .modal-box h2{
-    font-size:28px;
+  font-size:30px;
+  margin-bottom:15px;
 }
 
 .modal-box p{
-    margin-top:15px;
-    color:#9299a8;
-    line-height:1.6;
+  color:#9299a8;
+  line-height:1.6;
+  margin-bottom:25px;
 }
 
 .close{
-    margin-top:25px;
-    width:100%;
-    height:55px;
-    border:none;
-    border-radius:15px;
-    background:#315fff;
-    color:white;
-    font-size:16px;
-    font-weight:800;
-    cursor:pointer;
+  width:100%;
+  padding:16px;
+  border:1px solid #34496d;
+  border-radius:15px;
+  background:#111c31;
+  color:#dce7ff;
+  font-size:16px;
+  cursor:pointer;
 }
 
 /* MOBILE */
-
 @media(max-width:650px){
 
-    .top{
-        height:90px;
-    }
+  .hero{
+    min-height:780px;
+    padding-top:80px;
+  }
 
-    .hero{
-        min-height:700px;
-        padding-top:50px;
-    }
+  .hero h1{
+    font-size:58px;
+    letter-spacing:-3px;
+  }
 
-    .eyebrow{
-        font-size:12px;
-        letter-spacing:3px;
-    }
+  .hero p{
+    font-size:16px;
+  }
 
-    .eyebrow:before{
-        width:35px;
-        margin-right:10px;
-    }
+  .steps{
+    gap:18px;
+    font-size:11px;
+  }
 
-    .hero h1{
-        font-size:58px;
-        letter-spacing:-4px;
-    }
+  .section-title{
+    font-size:16px;
+  }
 
-    .hero h1 span{
-        -webkit-text-stroke:1.5px #6c7280;
-    }
+  .card-head{
+    height:100px;
+    padding:0 24px;
+  }
 
-    .hero-text{
-        font-size:16px;
-        margin-top:35px;
-    }
+  .card-head h2{
+    font-size:16px;
+  }
 
-    .main-btn{
-        height:72px;
-        font-size:15px;
-    }
+  .rewards{
+    grid-template-columns:repeat(3,1fr);
+    padding:25px 10px;
+  }
 
-    .steps{
-        gap:15px;
-        font-size:10px;
-    }
+  .reward{
+    min-height:200px;
+  }
 
-    .section{
-        padding:55px 0;
-    }
+  .amount{
+    font-size:28px;
+  }
 
-    .card-header{
-        height:85px;
-        padding:0 22px;
-        font-size:14px;
-    }
+  .currency{
+    font-size:10px;
+  }
 
-    .rewards{
-        grid-template-columns:1fr 1fr;
-    }
+  .icon{
+    width:42px;
+    height:42px;
+    font-size:20px;
+  }
 
-    .reward{
-        min-height:190px;
-    }
+  .reward-bottom .reward{
+    min-height:190px;
+  }
 
-    .reward:nth-child(3n){
-        border-right:1px solid #111b2b;
-    }
+  .activate{
+    padding:20px;
+  }
 
-    .reward:nth-child(2n){
-        border-right:none;
-    }
+  .activate button{
+    min-height:78px;
+    font-size:14px;
+  }
 
-    .reward-value{
-        font-size:28px;
-    }
+  .activate button .small-arrow{
+    width:54px;
+  }
 
-    .activate{
-        padding:18px;
-    }
+  .verify{
+    font-size:10px;
+    letter-spacing:2px;
+  }
 
-    .activate-btn{
-        height:70px;
-        font-size:13px;
-    }
+  .feed{
+    min-height:90px;
+  }
 
-    .live{
-        height:90px;
-    }
+  .feed-title{
+    min-width:190px;
+    font-size:12px;
+    padding:18px;
+  }
 
-    .live-title{
-        min-width:130px;
-        font-size:11px;
-        padding-left:15px;
-    }
-
-    .live-items{
-        gap:10px;
-    }
-
-    .live-item{
-        padding:12px 15px;
-        font-size:11px;
-    }
+  .feed-item{
+    font-size:11px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="stars">
-    <i class="star" style="left:8%;top:12%"></i>
-    <i class="star" style="left:22%;top:24%"></i>
-    <i class="star" style="left:77%;top:16%"></i>
-    <i class="star" style="left:91%;top:31%"></i>
-    <i class="star" style="left:15%;top:49%"></i>
-    <i class="star" style="left:68%;top:52%"></i>
-    <i class="star" style="left:84%;top:67%"></i>
-    <i class="star" style="left:32%;top:74%"></i>
-    <i class="star" style="left:6%;top:86%"></i>
-    <i class="star" style="left:72%;top:90%"></i>
+<div class="top">
+  <div class="domain">solspinw.fun</div>
 </div>
 
-<header class="top">
-    <div class="domain">solspinw.fun</div>
-</header>
-
+<!-- HERO -->
 <section class="hero">
 
-    <div class="eyebrow">
-        DEMO REWARD EXPERIENCE
-    </div>
+  <div class="eyebrow">
+    <span></span>
+    LIMITED REWARD EXPERIENCE
+  </div>
 
-    <h1>
-        ONE SPIN.
-        <span>TWO REWARDS.</span>
-    </h1>
+  <h1>
+    ONE SPIN.
+    <span class="outline">TWO REWARDS.</span>
+  </h1>
 
-    <p class="hero-text">
-        One seamless spin. Two virtual rewards,
-        revealed together in a single experience.
-    </p>
+  <p>
+    One seamless spin. Two simulated rewards, revealed together
+    in a single interactive experience.
+  </p>
 
-    <button class="main-btn" onclick="openModal()">
-        START FREE SPIN
-        &nbsp;&nbsp; ↓
-    </button>
+  <button class="main-btn" onclick="openModal()">
+    START FREE SPIN
+    <span class="arrow">↓</span>
+  </button>
 
-    <div class="steps">
-        <span><b>01</b> FREE ACTIVATION</span>
-        <span><b>02</b> DUAL REWARD</span>
-        <span><b>03</b> INSTANT RESULT</span>
-    </div>
+  <div class="steps">
+    <div><span>01</span> FREE ACTIVATION</div>
+    <div><span>02</span> DUAL REWARD</div>
+    <div><span>03</span> INSTANT DEMO</div>
+  </div>
 
 </section>
 
+
+<!-- REWARD EXPERIENCE -->
 <section class="section">
 
-    <div class="section-title">
-        REWARD EXPERIENCE
+  <div class="section-title">
+    REWARD EXPERIENCE
+  </div>
+
+  <div class="reward-card">
+
+    <div class="card-head">
+      <div class="blue-dot"></div>
+      <h2>REWARD ENGINE</h2>
     </div>
 
-    <div class="reward-card">
+    <div class="rewards">
 
-        <div class="card-header">
-            REWARD ENGINE
-        </div>
+      <div class="reward">
+        <div class="icon sol">◆</div>
+        <div class="amount" id="sol1">1.08</div>
+        <div class="currency">SOL</div>
+      </div>
 
-        <div class="rewards">
+      <div class="reward">
+        <div class="icon sol">◆</div>
+        <div class="amount" id="sol2">1.92</div>
+        <div class="currency">SOL</div>
+      </div>
 
-            <div class="reward">
-                <div class="reward-icon">✦</div>
-                <div class="reward-value">1.08</div>
-                <div class="reward-name">REWARD</div>
-            </div>
-
-            <div class="reward">
-                <div class="reward-icon">✦</div>
-                <div class="reward-value">1.92</div>
-                <div class="reward-name">REWARD</div>
-            </div>
-
-            <div class="reward">
-                <div class="reward-icon">✦</div>
-                <div class="reward-value">5.12</div>
-                <div class="reward-name">REWARD</div>
-            </div>
-
-            <div class="reward">
-                <div class="reward-icon">●</div>
-                <div class="reward-value">680</div>
-                <div class="reward-name">POINTS</div>
-            </div>
-
-            <div class="reward">
-                <div class="reward-icon">●</div>
-                <div class="reward-value">1180</div>
-                <div class="reward-name">POINTS</div>
-            </div>
-
-            <div class="reward">
-                <div class="reward-icon">●</div>
-                <div class="reward-value">240</div>
-                <div class="reward-name">POINTS</div>
-            </div>
-
-        </div>
-
-        <div class="activate">
-
-            <button class="activate-btn" onclick="openModal()">
-                ACTIVATE FREE SPIN
-                &nbsp;&nbsp; ↗
-            </button>
-
-            <div class="verification">
-                <span>◆</span>
-                &nbsp; DEMO REWARD VERIFICATION
-            </div>
-
-        </div>
+      <div class="reward">
+        <div class="icon sol">◆</div>
+        <div class="amount" id="sol3">5.12</div>
+        <div class="currency">SOL</div>
+      </div>
 
     </div>
+
+    <div class="reward-bottom">
+
+      <div class="reward">
+        <div class="icon usdt">₮</div>
+        <div class="amount" id="usd1">680</div>
+        <div class="currency">USDT</div>
+      </div>
+
+      <div class="reward">
+        <div class="icon usdt">₮</div>
+        <div class="amount" id="usd2">1180</div>
+        <div class="currency">USDT</div>
+      </div>
+
+      <div class="reward">
+        <div class="icon usdt">₮</div>
+        <div class="amount" id="usd3">240</div>
+        <div class="currency">USDT</div>
+      </div>
+
+    </div>
+
+    <div class="activate">
+
+      <button onclick="openModal()">
+        ACTIVATE FREE SPIN
+        <span class="small-arrow">↗</span>
+      </button>
+
+      <div class="verify">
+        <span>◆</span>
+        SIMULATED DEMO EXPERIENCE
+      </div>
+
+    </div>
+
+  </div>
 
 </section>
 
-<div class="live">
 
-    <div class="live-title">
-        LIVE FEED
-    </div>
+<!-- LIVE FEED -->
+<div class="feed">
 
-    <div class="live-items">
+  <div class="feed-title">
+    <span>●</span>
+    LIVE FEED
+  </div>
 
-        <div class="live-item">
-            REWARD + <strong>840 POINTS</strong>
-        </div>
+  <div class="feed-item">
+    SOL + 840 USDT
+  </div>
 
-        <div class="live-item">
-            USER <strong>0x3D9...B16</strong>
-            &nbsp; <strong>1.31</strong>
-        </div>
-
-        <div class="live-item">
-            REWARD + <strong>420 POINTS</strong>
-        </div>
-
-    </div>
+  <div class="feed-item">
+    ● 0x3D9...B16
+    <strong> 1.31 SOL</strong>
+  </div>
 
 </div>
 
+
+<!-- MODAL -->
 <div class="modal" id="modal">
 
-    <div class="modal-box">
+  <div class="modal-box">
 
-        <div class="icon">✦</div>
+    <h2 id="modalTitle">FREE SPIN</h2>
 
-        <h2>Spin Activated</h2>
+    <p id="modalText">
+      This is an interactive demonstration.
+      No wallet connection or payment is required.
+    </p>
 
-        <p>
-            This is a demonstration reward experience.
-            No wallet connection or cryptocurrency transaction
-            is required.
-        </p>
+    <button class="close" onclick="closeModal()">
+      SPIN AGAIN
+    </button>
 
-        <button class="close" onclick="closeModal()">
-            CONTINUE
-        </button>
-
-    </div>
+  </div>
 
 </div>
+
 
 <script>
 
 function openModal(){
-    document.getElementById("modal").classList.add("show");
+
+  const modal = document.getElementById("modal");
+  const title = document.getElementById("modalTitle");
+  const text = document.getElementById("modalText");
+
+  title.textContent = "🎉 DEMO REWARD";
+
+  text.innerHTML =
+    "Your simulated spin is complete.<br><br>" +
+    "<strong style='font-size:28px;color:#70a5ff'>1.92 SOL + 1180 USDT</strong><br><br>" +
+    "This is a visual demo only. No wallet connection or payment is required.";
+
+  modal.classList.add("show");
+
+  animateNumbers();
 }
 
 function closeModal(){
-    document.getElementById("modal").classList.remove("show");
+
+  document.getElementById("modal").classList.remove("show");
+
+}
+
+function animateNumbers(){
+
+  const numbers = [
+    ["sol1",1.08],
+    ["sol2",1.92],
+    ["sol3",5.12],
+    ["usd1",680],
+    ["usd2",1180],
+    ["usd3",240]
+  ];
+
+  numbers.forEach(item => {
+
+    const el = document.getElementById(item[0]);
+
+    el.animate(
+      [
+        {opacity:.25,transform:"scale(.9)"},
+        {opacity:1,transform:"scale(1)"}
+      ],
+      {
+        duration:700,
+        easing:"ease-out"
+      }
+    );
+
+  });
+
 }
 
 document.getElementById("modal").addEventListener("click",function(e){
 
-    if(e.target === this){
-        closeModal();
-    }
+  if(e.target === this){
+    closeModal();
+  }
 
 });
 
